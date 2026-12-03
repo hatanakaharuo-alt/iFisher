@@ -152,6 +152,11 @@ details.fold>summary::before{content:"▶";font-size:13px;color:var(--muted);tra
 details.fold[open]>summary::before{transform:rotate(90deg)}
 details.fold>summary h2{margin:0}
 details.fold[open]>summary{margin-bottom:10px}
+details.sub{margin:4px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+details.sub>summary{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:10px 0}
+details.sub[open]{padding-bottom:6px}
+.rod{width:30px;height:30px;flex:none;color:var(--ink)}
+.dot.off~.rod{opacity:.5}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:90vw}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){
@@ -162,7 +167,7 @@ details.fold[open]>summary{margin-bottom:10px}
 </head>
 <body>
 <main id="app" class="st-idle">
-  <h1>アオリイカセンサー <small style="font-weight:400">v30</small></h1>
+  <h1>アオリイカセンサー <small style="font-weight:400">v31</small></h1>
 
   <div id="noBle" class="notice" hidden>
     <b>このブラウザはBluetoothに対応していません。</b><br>
@@ -186,7 +191,7 @@ details.fold[open]>summary{margin-bottom:10px}
   <section>
     <details class="fold"><summary><h2>音の設定</h2></summary>
     <p class="hint">曲は竿ごとに、接続後の一覧にある「曲」から選びます。一度追加した曲はこの端末に保存され、次回からは一覧から選べます。選んでいない竿は内蔵アラームが鳴ります。</p>
-    <details><summary>保存されている曲</summary><ul class="log" id="libList"></ul></details>
+    <details class="sub"><summary>♪ 保存されている曲の一覧<span id="libCount"></span></summary><ul class="log" id="libList"></ul></details>
 
     <div class="row"><label for="vol">音量</label><b id="volOut">80</b></div>
     <input type="range" id="vol" min="0" max="100" step="1" value="80">
@@ -585,7 +590,7 @@ function renderSensors(){
     const li=document.createElement('li');
     li.className='sensor';
     const ok = s.state==='connected';
-    li.innerHTML='<span class="dot '+(ok?'on':'off')+'"></span>'+
+    li.innerHTML='<span class="dot '+(ok?'on':'off')+'"></span>'+'<svg class="rod" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36 Q20 26 34 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 36 L11 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="13" cy="31.5" r="3.2" fill="var(--float)"/><path d="M34 5 L34 25" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M34 25 q0 4 -3 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'+
       '<span class="sname"><b></b><small></small></span>'+
       '<button class="btn small rename">名前</button><button class="btn small pick">曲</button><button class="btn small cut">切断</button>'+
       '<span class="song"><span></span><button class="linkbtn test">試しに鳴らす</button></span>';
@@ -605,7 +610,7 @@ function renderSensors(){
     const s={placeholder:true, key:name, device:{name:nameOf(name)}, no:S.known.indexOf(name)+1};
     const li=document.createElement('li');
     li.className='sensor';
-    li.innerHTML='<span class="dot idle"></span>'+
+    li.innerHTML='<span class="dot idle"></span>'+'<svg class="rod" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36 Q20 26 34 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 36 L11 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="13" cy="31.5" r="3.2" fill="var(--float)"/><path d="M34 5 L34 25" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/><path d="M34 25 q0 4 -3 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'+
       '<span class="sname"><b></b><small></small></span>'+
       '<button class="btn small rename">名前</button><button class="btn small pick">曲</button><button class="btn small forget">削除</button>'+
       '<span class="song"><span></span><button class="linkbtn test">試しに鳴らす</button></span>';
@@ -692,6 +697,7 @@ function assign(s,id){
 function mb(n){ return (n/1048576).toFixed(1)+'MB'; }
 function renderLib(){
   const ul=$('#libList'); if(!ul) return;
+  const lc=$('#libCount'); if(lc) lc.textContent='（'+lib.length+'曲）';
   ul.innerHTML = lib.length ? '' : '<li>まだ曲が保存されていません</li>';
   lib.forEach(x=>{
     const li=document.createElement('li');
