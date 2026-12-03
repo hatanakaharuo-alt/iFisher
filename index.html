@@ -146,6 +146,12 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .btn.soundgate[hidden]{display:none}
 #tapPlay{display:none;font-size:18px;font-weight:800;color:var(--hit);margin:0 0 14px}
 #overlay.needtap #tapPlay{display:block}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▶";font-size:13px;color:var(--muted);transition:transform .2s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary h2{margin:0}
+details.fold[open]>summary{margin-bottom:10px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:90vw}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){
@@ -156,7 +162,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </head>
 <body>
 <main id="app" class="st-idle">
-  <h1>アオリイカセンサー <small style="font-weight:400">v28</small></h1>
+  <h1>アオリイカセンサー <small style="font-weight:400">v30</small></h1>
 
   <div id="noBle" class="notice" hidden>
     <b>このブラウザはBluetoothに対応していません。</b><br>
@@ -178,7 +184,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
   </div>
 
   <section>
-    <h2>音の設定</h2>
+    <details class="fold"><summary><h2>音の設定</h2></summary>
     <p class="hint">曲は竿ごとに、接続後の一覧にある「曲」から選びます。一度追加した曲はこの端末に保存され、次回からは一覧から選べます。選んでいない竿は内蔵アラームが鳴ります。</p>
     <details><summary>保存されている曲</summary><ul class="log" id="libList"></ul></details>
 
@@ -188,10 +194,11 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 
     <div class="row"><label for="loop">止めるまで繰り返す</label><input type="checkbox" id="loop" checked></div>
     <div class="row"><label for="dur">自動で止めるまでの秒数（0で止めない）</label><input type="number" id="dur" min="0" max="600" value="0" inputmode="numeric"></div>
+    </details>
   </section>
 
   <section>
-    <h2>ヒットの判定</h2>
+    <details class="fold"><summary><h2>ヒットの判定</h2></summary>
     <div class="row">
       <label for="mode">鳴らす条件</label>
       <select id="mode">
@@ -208,8 +215,9 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
     </div>
     <div class="row"><label for="cool">連続ヒットを無視する秒数</label><input type="number" id="cool" min="0" max="120" value="3" inputmode="numeric"></div>
     <div class="row"><label for="warn">接続が切れたら音で知らせる</label><input type="checkbox" id="warn" checked></div>
-    <div class="row" style="flex-wrap:wrap"><span class="songtxt" style="flex:1;min-width:60%">切断時の曲：<span id="warnSongName">内蔵の警告音</span></span>
-      <span class="btns" style="margin:0"><button class="btn small" id="warnPick">曲</button><button class="btn small" id="warnTest">試す</button></span></div>
+    <div class="row"><span style="flex:1">切断時の音</span><button class="btn small" id="warnPick">曲</button></div>
+    <div class="songtxt" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 8px"><span>曲：<span id="warnSongName">内蔵の警告音</span></span><button class="linkbtn" id="warnTest">試しに鳴らす</button></div>
+    </details>
   </section>
 
   <section>
