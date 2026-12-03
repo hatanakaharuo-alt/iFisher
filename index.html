@@ -109,6 +109,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .sensors{list-style:none;padding:0;margin:4px 0 0;width:100%}
 .sensor{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .sensor{flex-wrap:wrap}
+.songtxt{font-size:13px;color:var(--muted);font-weight:400;word-break:break-all}
 .sensor .song{flex-basis:100%;padding-left:20px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .linkbtn{appearance:none;background:none;border:0;padding:4px 0;color:var(--float);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .sensor .sname{flex:1;display:flex;flex-direction:column;line-height:1.3}
@@ -155,7 +156,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </head>
 <body>
 <main id="app" class="st-idle">
-  <h1>アオリイカセンサー <small style="font-weight:400">v27</small></h1>
+  <h1>アオリイカセンサー <small style="font-weight:400">v28</small></h1>
 
   <div id="noBle" class="notice" hidden>
     <b>このブラウザはBluetoothに対応していません。</b><br>
@@ -207,7 +208,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
     </div>
     <div class="row"><label for="cool">連続ヒットを無視する秒数</label><input type="number" id="cool" min="0" max="120" value="3" inputmode="numeric"></div>
     <div class="row"><label for="warn">接続が切れたら音で知らせる</label><input type="checkbox" id="warn" checked></div>
-    <div class="row" style="flex-wrap:wrap"><span style="flex:1;min-width:60%">切断時の音：<b id="warnSongName">内蔵の警告音</b></span>
+    <div class="row" style="flex-wrap:wrap"><span class="songtxt" style="flex:1;min-width:60%">切断時の曲：<span id="warnSongName">内蔵の警告音</span></span>
       <span class="btns" style="margin:0"><button class="btn small" id="warnPick">曲</button><button class="btn small" id="warnTest">試す</button></span></div>
   </section>
 
